@@ -1,59 +1,71 @@
 # Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+This portfolio website is built with Angular 21 using standalone components and Tailwind CSS.
 
-## Development server
+## Local setup
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1. Install dependencies:
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+2. Start the development server:
 
 ```bash
-ng generate --help
+npm run start
 ```
 
-## Building
+3. Open the app in your browser:
 
-To build the project run:
+```text
+http://localhost:4200
+```
+
+## Production build
+
+Build the app for production:
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The compiled browser output is available at `dist/portfolio/browser`.
 
-## Running unit tests
+## Firebase Hosting deployment
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+1. Install Firebase CLI if needed:
 
 ```bash
-ng test
+npm install -g firebase-tools
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+2. Login to Firebase:
 
 ```bash
-ng e2e
+firebase login
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+3. Initialize hosting for this project if not already initialized:
 
-## Additional Resources
+```bash
+firebase init hosting
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+When asked, set the public directory to:
+
+```text
+dist/portfolio/browser
+```
+
+Choose `Yes` for single-page app rewrite support.
+
+4. Deploy to Firebase Hosting:
+
+```bash
+firebase deploy
+```
+
+## Update links
+
+Replace the placeholder resume link and contact links in `src/app/hero/hero.html` and `src/app/contact/contact.html` with your real resume, LinkedIn, and GitHub URLs.

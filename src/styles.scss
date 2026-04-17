@@ -1,1 +1,243 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: rgba(15, 23, 42, 0.85);
+  --surface-strong: rgba(15, 23, 42, 0.95);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.35);
+  --accent: #22d3ee;
+  --hover: #38bdf8;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  @apply antialiased;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0f172a;
+}
+
+html.theme-light,
+body.theme-light {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: rgba(255, 255, 255, 0.95);
+  --surface-strong: #f8fafc;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(148, 163, 184, 0.35);
+  --accent: #0ea5e9;
+  --hover: #0284c7;
+}
+
+html.theme-violet,
+body.theme-violet {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: rgba(67, 56, 202, 0.9);
+  --surface-strong: rgba(79, 70, 229, 0.85);
+  --text: #eef2ff;
+  --muted: #c7d2fe;
+  --border: rgba(167, 139, 250, 0.4);
+  --accent: #a855f7;
+  --hover: #d946ef;
+}
+
+html.theme-dark,
+body.theme-dark {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: rgba(15, 23, 42, 0.92);
+  --surface-strong: rgba(15, 23, 42, 0.98);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.25);
+  --accent: #22d3ee;
+  --hover: #38bdf8;
+}
+
+html.theme-light header,
+html.theme-light section,
+html.theme-light footer,
+body.theme-light header,
+body.theme-light section,
+body.theme-light footer,
+html.theme-dark header,
+html.theme-dark section,
+html.theme-dark footer,
+body.theme-dark header,
+body.theme-dark section,
+body.theme-dark footer,
+html.theme-violet header,
+html.theme-violet section,
+html.theme-violet footer,
+body.theme-violet header,
+body.theme-violet section,
+body.theme-violet footer {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+html.theme-light .text-slate-300,
+html.theme-light .text-slate-400,
+html.theme-light .text-slate-500,
+html.theme-light .text-slate-700,
+html.theme-light .text-slate-800,
+html.theme-light .text-slate-900,
+body.theme-light .text-slate-300,
+body.theme-light .text-slate-400,
+body.theme-light .text-slate-500,
+body.theme-light .text-slate-700,
+body.theme-light .text-slate-800,
+body.theme-light .text-slate-900 {
+  color: var(--muted) !important;
+}
+
+html.theme-light .text-slate-100,
+html.theme-light .text-white,
+body.theme-light .text-slate-100,
+body.theme-light .text-white {
+  color: var(--text) !important;
+}
+
+html.theme-light .bg-slate-950\/95,
+html.theme-light .bg-slate-950\/80,
+html.theme-light .bg-slate-950,
+html.theme-light .bg-slate-900\/70,
+html.theme-light .bg-slate-900\/80,
+html.theme-light .bg-slate-900,
+html.theme-light .bg-slate-950\/60,
+html.theme-light .bg-slate-900\/95,
+html.theme-light .bg-slate-800,
+body.theme-light .bg-slate-950\/95,
+body.theme-light .bg-slate-950\/80,
+body.theme-light .bg-slate-950,
+body.theme-light .bg-slate-900\/70,
+body.theme-light .bg-slate-900\/80,
+body.theme-light .bg-slate-900,
+body.theme-light .bg-slate-950\/60,
+body.theme-light .bg-slate-900\/95,
+body.theme-light .bg-slate-800 {
+  background-color: var(--surface) !important;
+}
+
+html.theme-light .border-slate-800,
+html.theme-light .border-slate-700,
+html.theme-light .border-slate-950,
+html.theme-light .border-slate-900,
+html.theme-light .border-slate-600,
+body.theme-light .border-slate-800,
+body.theme-light .border-slate-700,
+body.theme-light .border-slate-950,
+body.theme-light .border-slate-900,
+body.theme-light .border-slate-600 {
+  border-color: var(--border) !important;
+}
+
+html.theme-light .text-white,
+html.theme-light .text-slate-100,
+html.theme-light .text-slate-200,
+html.theme-light .text-slate-300,
+html.theme-light .text-slate-400,
+html.theme-light .text-slate-500,
+html.theme-light .text-slate-600,
+html.theme-light .text-slate-700,
+html.theme-light .text-slate-800,
+html.theme-light .text-slate-900,
+body.theme-light .text-white,
+body.theme-light .text-slate-100,
+body.theme-light .text-slate-200,
+body.theme-light .text-slate-300,
+body.theme-light .text-slate-400,
+body.theme-light .text-slate-500,
+body.theme-light .text-slate-600,
+body.theme-light .text-slate-700,
+body.theme-light .text-slate-800,
+body.theme-light .text-slate-900 {
+  color: var(--text) !important;
+}
+
+html.theme-violet .bg-slate-950\/95,
+html.theme-violet .bg-slate-950\/80,
+html.theme-violet .bg-slate-950,
+html.theme-violet .bg-slate-900\/70,
+html.theme-violet .bg-slate-900\/80,
+html.theme-violet .bg-slate-900,
+html.theme-violet .bg-slate-950\/60,
+html.theme-violet .bg-slate-900\/95,
+html.theme-violet .bg-slate-800,
+body.theme-violet .bg-slate-950\/95,
+body.theme-violet .bg-slate-950\/80,
+body.theme-violet .bg-slate-950,
+body.theme-violet .bg-slate-900\/70,
+body.theme-violet .bg-slate-900\/80,
+body.theme-violet .bg-slate-900,
+body.theme-violet .bg-slate-950\/60,
+body.theme-violet .bg-slate-900\/95,
+body.theme-violet .bg-slate-800 {
+  background-color: rgba(67, 56, 202, 0.9) !important;
+}
+
+html.theme-violet .border-slate-800,
+html.theme-violet .border-slate-700,
+html.theme-violet .border-slate-950,
+html.theme-violet .border-slate-900,
+html.theme-violet .border-slate-600,
+body.theme-violet .border-slate-800,
+body.theme-violet .border-slate-700,
+body.theme-violet .border-slate-950,
+body.theme-violet .border-slate-900,
+body.theme-violet .border-slate-600 {
+  border-color: rgba(167, 139, 250, 0.4) !important;
+}
+
+html.theme-violet .text-white,
+html.theme-violet .text-slate-100,
+html.theme-violet .text-slate-200,
+html.theme-violet .text-slate-300,
+html.theme-violet .text-slate-400,
+html.theme-violet .text-slate-500,
+html.theme-violet .text-slate-600,
+html.theme-violet .text-slate-700,
+html.theme-violet .text-slate-800,
+html.theme-violet .text-slate-900,
+body.theme-violet .text-white,
+body.theme-violet .text-slate-100,
+body.theme-violet .text-slate-200,
+body.theme-violet .text-slate-300,
+body.theme-violet .text-slate-400,
+body.theme-violet .text-slate-500,
+body.theme-violet .text-slate-600,
+body.theme-violet .text-slate-700,
+body.theme-violet .text-slate-800,
+body.theme-violet .text-slate-900 {
+  color: var(--text) !important;
+}
+
+html.theme-light .hover\:text-white:hover,
+html.theme-dark .hover\:text-white:hover,
+html.theme-violet .hover\:text-white:hover,
+body.theme-light .hover\:text-white:hover,
+body.theme-dark .hover\:text-white:hover,
+body.theme-violet .hover\:text-white:hover {
+  color: #fff !important;
+}

@@ -1,0 +1,25 @@
+<section id="projects" class="mt-14 rounded-3xl border border-slate-800 bg-slate-900/80 p-8 shadow-xl shadow-slate-950/20 sm:p-12">
+  <div class="max-w-6xl">
+    <div class="flex items-center gap-3 text-sm uppercase tracking-[0.28em] text-cyan-400">
+      <span class="h-px flex-1 bg-slate-700"></span>
+      Projects
+      <span class="h-px flex-1 bg-slate-700"></span>
+    </div>
+    <h2 class="mt-6 text-3xl font-semibold text-white sm:text-4xl">Featured Work</h2>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <article *ngFor="let project of projects" class="group overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/90 p-6 transition hover:border-cyan-400">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.24em] text-cyan-300">Project</p>
+            <h3 class="mt-3 text-2xl font-semibold text-white">{{ project.title }}</h3>
+          </div>
+          <a href="{{ project.github }}" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-full border border-slate-700 bg-slate-900 px-4 text-sm text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300">GitHub</a>
+        </div>
+        <p class="mt-5 text-slate-300">{{ project.description }}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <span *ngFor="let tech of project.stack" class="rounded-full border border-slate-700 bg-slate-900/80 px-4 py-2 text-xs uppercase tracking-[0.18em] text-slate-300">{{ tech }}</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
