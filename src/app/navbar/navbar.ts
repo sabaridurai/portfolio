@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, EventEmitter, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 interface ThemeOption {
@@ -14,6 +14,7 @@ interface ThemeOption {
   styleUrls: ['./navbar.scss'],
 })
 export class Navbar {
+  @Output() viewChange = new EventEmitter<'main' | 'experience' | 'feats'>();
   readonly themeOptions: ThemeOption[] = [
     { value: 'dark', label: 'Dark' },
     { value: 'light', label: 'Light' },
@@ -45,6 +46,10 @@ export class Navbar {
     if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
       localStorage.setItem('portfolio-theme', value);
     }
+  }
+
+  navigate(view: 'main' | 'experience' | 'feats'): void {
+    this.viewChange.emit(view);
   }
 
   private applyThemeClass(value: ThemeOption['value']) {

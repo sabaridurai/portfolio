@@ -1,0 +1,84 @@
+<section class="mx-auto max-w-5xl px-4 py-16">
+
+  <div class="rounded-3xl border border-slate-700 bg-slate-950/80 p-8">
+
+    <h2 class="text-3xl text-center text-white mb-12">
+      Experience Journey
+    </h2>
+
+    <div class="relative">
+
+      <!-- vertical line -->
+      <div class="absolute left-6 bottom-0 h-full w-[2px] bg-gradient-to-t from-cyan-400 via-slate-600 to-transparent"></div>
+
+      <div class="space-y-12">
+
+        <div *ngFor="let exp of experiencesAsc; let i = index"
+             class="flex items-start gap-6 group">
+
+          <!-- step circle -->
+          <div
+            class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-cyan-400 bg-slate-900 text-cyan-300 shadow-md shadow-cyan-500/20 transition group-hover:scale-110">
+
+            {{ experiences.length - i }}
+
+          </div>
+
+          <!-- content -->
+          <div class="flex-1">
+
+            <!-- 🧑‍💻 ROLE -->
+            <h3 *ngIf="exp.role" class="text-lg font-semibold text-white">
+              🧑‍💻 {{ exp.role }}
+            </h3>
+
+            <!-- INFO ROW -->
+            <div class="flex flex-wrap items-center gap-3 mt-1 text-sm">
+
+              <!-- 🏢 COMPANY -->
+              <span *ngIf="exp.company"
+                    class="text-cyan-400 font-medium">
+                🏢 {{ exp.company }}
+              </span>
+
+              <!-- 📍 LOCATION -->
+              <span *ngIf="exp.location"
+                    class="text-slate-400">
+                📍 {{ exp.location }}
+              </span>
+
+              <!-- 📅 DURATION -->
+              <span *ngIf="exp.duration"
+                    class="text-slate-500">
+                📅 {{ exp.duration }}
+              </span>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+            <p *ngIf="exp.description"
+               class="text-slate-400 mt-2">
+              {{ exp.description }}
+            </p>
+
+            <!-- ✅ HIGHLIGHTS -->
+            <ul *ngIf="exp.highlights?.length"
+                class="mt-3 space-y-1 text-slate-300 text-sm">
+
+              <li *ngFor="let h of exp.highlights">
+                ✅ {{ h }}
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

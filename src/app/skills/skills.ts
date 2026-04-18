@@ -10,11 +10,12 @@ import { CommonModule } from '@angular/common';
 })
 export class Skills {
   readonly tech = [
-    'Java',
+    'Java','Programming in C',
     'Spring Boot',
     'Angular',
+    'Express.js',
     'MySQL',
     'Docker',
-    'REST APIs','PWA',
+    'REST APIs',
   ];
 }

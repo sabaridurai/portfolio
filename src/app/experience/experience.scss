@@ -1,0 +1,26 @@
+section {
+  .animate-pulse {
+    animation: pulseGlow 1.5s infinite;
+  }
+}
+
+.group:hover .circle {
+  transform: scale(1.1);
+}
+
+/* smooth hover glow */
+.group:hover {
+  transition: 0.3s;
+}
+
+li {
+  display: flex;
+  gap: 6px;
+}
+
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0px rgba(34,211,238,0.5); }
+  50% { box-shadow: 0 0 12px rgba(34,211,238,0.9); }
+  100% { box-shadow: 0 0 0px rgba(34,211,238,0.5); }
+}

@@ -1,11 +1,16 @@
-<header class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur animate-slide-up">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-    <a href="#top" class="text-xl font-semibold text-cyan-400">Sabarinathan Chinnadurai</a>
+    <a href="#" (click)="navigate('main'); $event.preventDefault()" class="flex items-center gap-3 text-xl font-semibold text-cyan-400">
+      <img src="/profile-photo.png" alt="Sabarinathan Chinnadurai" class="h-18 w-12 rounded-full object-cover" /> 
+           <span>Sabarinathan Chinnadurai</span>
+    </a>
     <nav class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-      <a href="#about" class="transition hover:text-white">About</a>
-      <a href="#skills" class="transition hover:text-white">Skills</a>
-      <a href="#projects" class="transition hover:text-white">Projects</a>
-      <a href="#contact" class="transition hover:text-white">Contact</a>
+      <a href="#about" (click)="navigate('main')" class="transition hover:text-white">About</a>
+      <a href="#skills" (click)="navigate('main')" class="transition hover:text-white">Skills</a>
+      <a href="#projects" (click)="navigate('main')" class="transition hover:text-white">Projects</a>
+      <a href="#contact" (click)="navigate('main')" class="transition hover:text-white">Contact</a>
+      <!-- <a href="#" (click)="navigate('experience'); $event.preventDefault()" class="transition hover:text-white">Experience</a>
+      <a href="#" (click)="navigate('feats'); $event.preventDefault()" class="transition hover:text-white">Feats</a> -->
     </nav>
     <div class="hidden md:flex items-center gap-3">
       <div class="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950/60 p-1 text-sm text-slate-300">

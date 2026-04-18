@@ -1,3 +1,303 @@
+@use 'sass:math';
+
+// ── Design Tokens ────────────────────────────────────────────────
+:root {
+  --c-bg:           #080d14;
+  --c-surface:      #0e1520;
+  --c-surface-2:    #141d2b;
+  --c-border:       rgba(99, 160, 220, 0.12);
+  --c-border-hover: rgba(99, 180, 240, 0.35);
+  --c-accent:       #38bdf8;        // sky-400
+  --c-accent-glow:  rgba(56, 189, 248, 0.18);
+  --c-accent-2:     #818cf8;        // indigo-400 — secondary accent
+  --c-text:         #e2e8f0;
+  --c-text-muted:   #64748b;
+  --c-text-faint:   #334155;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --panel-w: 52px;
+  --panel-h: 140px;
+  --social-size: 44px;
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// ── Global Reset ─────────────────────────────────────────────────
 :host {
   display: block;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+// ── Root Shell ───────────────────────────────────────────────────
+.portfolio-root {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  overflow-x: hidden;
+  animation: fadeIn 0.6s var(--ease-smooth) both;
+}
+
+// ── Ambient Background ───────────────────────────────────────────
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+  opacity: 0.28;
+  animation: orbDrift 20s ease-in-out infinite alternate;
+
+  &--left {
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, #1e40af 0%, transparent 70%);
+    top: -120px;
+    left: -180px;
+    animation-delay: 0s;
+  }
+
+  &--right {
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, #0e7490 0%, transparent 70%);
+    bottom: -80px;
+    right: -120px;
+    animation-delay: -10s;
+    opacity: 0.2;
+  }
+}
+
+// Subtle dot-grid overlay
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+// ── Main Content ─────────────────────────────────────────────────
+.main-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: 3rem;
+    gap: 8rem;
+  }
+}
+
+// ── Side Panels (shared) ─────────────────────────────────────────
+.side-panel {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-58%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  animation: floatUpDown 5s ease-in-out infinite;
+
+  &--left { left: 1rem; }
+  &--right { right: 1rem; }
+
+  @media (max-width: 767px) {
+    display: none;   // hide on mobile, show a bottom bar instead
+  }
+}
+
+// ── Panel Buttons (Experience / Feats) ───────────────────────────
+.panel-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--panel-w);
+  height: var(--panel-h);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--c-border);
+  background: rgba(14, 21, 32, 0.75);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 0.3s var(--ease-smooth),
+    transform 0.3s var(--ease-spring),
+    box-shadow 0.3s var(--ease-smooth);
+
+  // Shimmer layer
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      transparent 30%,
+      rgba(56, 189, 248, 0.06) 50%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  &:hover {
+    border-color: var(--c-border-hover);
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(56, 189, 248, 0.15),
+      0 8px 32px rgba(56, 189, 248, 0.12);
+
+    &::before { opacity: 1; }
+
+    .panel-btn__label { color: var(--c-accent); }
+    .panel-btn__indicator { transform: scaleY(1); opacity: 1; }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--c-accent);
+  }
+
+  &.active {
+    border-color: rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.06);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 0 20px rgba(56, 189, 248, 0.1);
+
+    .panel-btn__label { color: var(--c-accent); font-weight: 600; }
+    .panel-btn__indicator { transform: scaleY(1); opacity: 1; }
+  }
+
+  &__label {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    transition: color 0.3s;
+    user-select: none;
+  }
+
+  // Accent stripe on the left edge
+  &__indicator {
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--c-accent);
+    transform: scaleY(0);
+    opacity: 0;
+    transform-origin: center;
+    transition: transform 0.3s var(--ease-spring), opacity 0.3s;
+  }
+}
+
+// ── Social Icon Buttons ──────────────────────────────────────────
+.social-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--social-size);
+  height: var(--social-size);
+  border-radius: 50%;
+  border: 1px solid var(--c-border);
+  background: rgba(14, 21, 32, 0.9);
+  color: var(--c-text-muted);
+  text-decoration: none;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.3s var(--ease-spring),
+    background 0.25s,
+    box-shadow 0.25s;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-spring);
+  }
+
+  &:hover {
+    border-color: var(--c-accent);
+    color: var(--c-bg);
+    background: var(--c-accent);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+
+    svg { transform: scale(1.1); }
+    .social-btn__tooltip { opacity: 1; transform: translateX(-8px); }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--c-accent);
+  }
+
+  // Tooltip
+  &__tooltip {
+    position: absolute;
+    right: calc(100% + 10px);
+    white-space: nowrap;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--c-accent);
+    background: rgba(14, 21, 32, 0.95);
+    border: 1px solid var(--c-border-hover);
+    padding: 3px 8px;
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateX(4px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+}
+
+// Decorative vertical line below social icons
+.side-line {
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(to bottom, var(--c-border-hover), transparent);
+  margin-top: 0.25rem;
+}
+
+// ── Keyframes ────────────────────────────────────────────────────
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(-58%); }
+  50%       { transform: translateY(calc(-58% - 6px)); }
+}
+
+@keyframes orbDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.08); }
 }

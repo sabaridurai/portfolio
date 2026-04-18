@@ -1,0 +1,107 @@
+.feat-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.feat-row:nth-child(odd) {
+  animation-delay: 0.2s;
+}
+
+.feat-row:nth-child(even) {
+  animation-delay: 0.4s;
+}
+
+/* LEFT SIDE */
+.feat-row.left {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.feat-row.left .feat-box {
+  margin-right: 70px;
+}
+
+/* RIGHT SIDE */
+.feat-row.right {
+  justify-content: flex-start;
+}
+
+.feat-row.right .feat-box {
+  margin-left: 70px;
+}
+
+/* CENTER NODE */
+.feat-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 65px;
+  height: 65px;
+
+  border-radius: 50%;
+  background: #020617;
+  border: 2px solid #22d3ee;
+
+  font-size: 18px;
+  color: #22d3ee;
+
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* TEXT BOX */
+.feat-box {
+  max-width: 320px;
+  padding: 18px 22px;
+
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid #334155;
+
+  backdrop-filter: blur(10px);
+
+  transition: all 0.3s ease;
+}
+
+/* CONNECTOR */
+.feat-row::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(to right, #22d3ee, transparent);
+}
+
+.feat-row.left::before {
+  right: calc(50% + 30px);
+}
+
+.feat-row.right::before {
+  left: calc(50% + 30px);
+}
+
+/* HOVER */
+.feat-row:hover .feat-center {
+  transform: translateX(-50%) scale(1.2);
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+}
+
+.feat-row:hover .feat-box {
+  border-color: #22d3ee;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
