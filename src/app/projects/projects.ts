@@ -27,7 +27,7 @@ export class Projects {
   title: 'Drone Fleet Management',
   description: 'A comprehensive IoT dashboard to monitor and control registered drones. Features real-time telemetry, remote target setting, and mission controls using a responsive UI with live geospatial tracking.',
   stack: [
-    'Angular', 'Spring Boot', 'Docker', 'PostgreSQL', 
+    'Angular', 'Spring Boot', 'Micro services','Docker', 'PostgreSQL', 
     'MQTT', 'WebSocket', 'Leaflet-Map', 'Chart.js', 
     'REST APIs', 'RBAC', 'JWT'
   ],
