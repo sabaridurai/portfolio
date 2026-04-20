@@ -23,12 +23,16 @@ export class Projects {
     //   stack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'JWT'],
     //   github: 'https://github.com/sabaridurai/fleet-booking',
     // },
-    // {
-    //   title: 'IoT Dashboard & Monitoring System',
-    //   description: 'A connected device dashboard for monitoring sensor telemetry, alerts, and historical device performance in a responsive UI.',
-    //   stack: ['Angular', 'Spring Boot', 'Docker', 'REST APIs', 'RBAC'],
-    //   github: 'https://github.com/sabaridurai/iot-dashboard',
-    // },
+{
+  title: 'Drone Fleet Management',
+  description: 'A comprehensive IoT dashboard to monitor and control registered drones. Features real-time telemetry, remote target setting, and mission controls using a responsive UI with live geospatial tracking.',
+  stack: [
+    'Angular', 'Spring Boot', 'Docker', 'PostgreSQL', 
+    'MQTT', 'WebSocket', 'Leaflet-Map', 'Chart.js', 
+    'REST APIs', 'RBAC', 'JWT'
+  ],
+  github: 'https://github.com/sabaridurai/DroneManagement',
+},
     {
   title: 'Inspection Workflow Automation System',
   description: 'A fully dynamic inspection management system that digitizes end-to-end inspection workflows. Features include automated email notifications, report generation and delivery, and a role-based dashboard, significantly reducing manual paperwork and improving operational efficiency.',
