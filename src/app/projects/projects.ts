@@ -23,19 +23,19 @@ export class Projects {
     //   stack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'JWT'],
     //   github: 'https://github.com/sabaridurai/fleet-booking',
     // },
-{
-  title: 'Drone Fleet Management',
-  description: 'A comprehensive IoT dashboard to monitor and control registered drones. Features real-time telemetry, remote target setting, and mission controls using a responsive UI with live geospatial tracking.',
-  stack: [
-    'Angular', 'Spring Boot', 'Micro services','Docker', 'PostgreSQL', 
-    'MQTT', 'WebSocket', 'Leaflet-Map', 'Chart.js', 
-    'REST APIs', 'RBAC', 'JWT'
-  ],
-  github: 'https://github.com/sabaridurai/DroneManagement',
-},
+// {
+//   title: 'Drone Fleet Management',
+//   description: 'A comprehensive IoT dashboard to monitor and control registered drones. Features real-time telemetry, remote target setting, and mission controls using a responsive UI with live geospatial tracking.',
+//   stack: [
+//     'Angular', 'Spring Boot', 'Micro services','Docker', 'PostgreSQL', 
+//     'MQTT', 'WebSocket', 'Leaflet-Map', 'Chart.js', 
+//     'REST APIs', 'RBAC', 'JWT'
+//   ],
+//   github: 'https://github.com/sabaridurai/DroneManagement',
+// },
     {
   title: 'Inspection Workflow Automation System',
-  description: 'A fully dynamic inspection management system that digitizes end-to-end inspection workflows. Features include automated email notifications, report generation and delivery, and a role-based dashboard, significantly reducing manual paperwork and improving operational efficiency.',
+  description: 'A fully dynamic inspection management system that digitizes end-to-end inspection workflows. Features include automated email notifications, report generation and delivery, and a role-based dashboard, significantly reducing manual paperwork and improving operational efficiency.   Reduced manual processing time by 60% - Handled 10,000+ inspection records - Reduced report generation time from several working days to 5 mins',
   stack: ['Angular', 'Express.js', 'Spring Boot','MariaDB', 'REST APIs', 'RBAC','PWA', 'Docker','Mail automation','chart.js','jspdf'],
   github: 'https://github.com/sabaridurai/inspectionWorkFlow',
 },

@@ -1,1 +1,24 @@
-/* Navbar styles are handled by Tailwind classes. */
+/* Navbar styles are handled by Tailwind classes. */.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #22d3ee; // cyan-400
+}
+
+/* 🔥 Underline animation */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #22d3ee;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}

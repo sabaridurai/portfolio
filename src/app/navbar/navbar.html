@@ -1,33 +1,60 @@
-<header class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur animate-slide-up">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-    <a href="#" (click)="navigate('main'); $event.preventDefault()" class="flex items-center gap-3 text-xl font-semibold text-cyan-400">
-      <img src="/profile-photo.png" alt="Sabarinathan Chinnadurai" class="h-18 w-12 rounded-full object-cover" /> 
-           <span>Sabarinathan Chinnadurai</span>
-    </a>
-    <nav class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-      <a href="#about" (click)="navigate('main')" class="transition hover:text-white">About</a>
-      <a href="#skills" (click)="navigate('main')" class="transition hover:text-white">Skills</a>
-      <a href="#projects" (click)="navigate('main')" class="transition hover:text-white">Projects</a>
-      <a href="#contact" (click)="navigate('main')" class="transition hover:text-white">Contact</a>
-      <!-- <a href="#" (click)="navigate('experience'); $event.preventDefault()" class="transition hover:text-white">Experience</a>
-      <a href="#" (click)="navigate('feats'); $event.preventDefault()" class="transition hover:text-white">Feats</a> -->
-    </nav>
-    <div class="hidden md:flex items-center gap-3">
-      <div class="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-950/60 p-1 text-sm text-slate-300">
-        <button
-          *ngFor="let option of themeOptions"
-          type="button"
-          (click)="setTheme(option.value)"
-          [ngClass]="{
-            'bg-slate-800 text-cyan-300': theme() === option.value,
-            'text-slate-300 hover:text-white': theme() !== option.value
-          }"
-          class="rounded-full px-3 py-2 transition"
-        >
-          {{ option.label }}
-        </button>
+<header class="sticky top-0 z-50 backdrop-blur-lg bg-slate-950/80 border-b border-slate-800 shadow-lg">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    
+    <div class="flex items-center justify-between py-3">
+
+      <!-- 🔷 LEFT: PROFILE -->
+      <a href="#" (click)="navigate('main'); $event.preventDefault()" 
+         class="flex items-center gap-3 group">
+
+        <img 
+          src="/profile-photo.png" 
+          alt="Sabarinathan" 
+          class="h-10 w-10 rounded-full object-cover ring-2 ring-cyan-400/50 group-hover:ring-cyan-400 transition"
+        />
+
+        <span class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition">
+          Sabarinathan
+        </span>
+      </a>
+
+      <!-- 🔷 CENTER: NAV LINKS -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+
+        <a href="#about" (click)="navigate('main')" class="nav-link">About</a>
+        <a href="#skills" (click)="navigate('main')" class="nav-link">Skills</a>
+        <a href="#projects" (click)="navigate('main')" class="nav-link">Projects</a>
+        <a href="#contact" (click)="navigate('main')" class="nav-link">Contact</a>
+
+      </nav>
+
+      <!-- 🔷 RIGHT: BUTTON -->
+      <div class="hidden md:flex items-center gap-4">
+
+        <a href="#contact"
+           class="rounded-full bg-cyan-500/10 border border-cyan-400 px-4 py-2 text-sm text-cyan-300 
+                  hover:bg-cyan-400 hover:text-black transition-all duration-300 shadow-md hover:shadow-cyan-400/30">
+          Get in touch
+        </a>
+
       </div>
-      <a href="#contact" class="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-100 transition hover:border-cyan-400 hover:text-cyan-400">Get in touch</a>
+
+      <!-- 🔷 MOBILE MENU BUTTON -->
+      <button 
+        class="md:hidden text-slate-300 hover:text-white"
+        (click)="toggleMenu()">
+        ☰
+      </button>
+
     </div>
+
+    <!-- 📱 MOBILE MENU -->
+    <div *ngIf="menuOpen" class="md:hidden pb-4 space-y-3 text-slate-300">
+      <a href="#about" (click)="navigate('main')" class="block nav-link">About</a>
+      <a href="#skills" (click)="navigate('main')" class="block nav-link">Skills</a>
+      <a href="#projects" (click)="navigate('main')" class="block nav-link">Projects</a>
+      <a href="#contact" (click)="navigate('main')" class="block nav-link">Contact</a>
+    </div>
+
   </div>
 </header>

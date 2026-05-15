@@ -14,6 +14,14 @@ interface ThemeOption {
   styleUrls: ['./navbar.scss'],
 })
 export class Navbar {
+
+  menuOpen = false;
+
+toggleMenu() {
+  this.menuOpen = !this.menuOpen;
+}
+
+
   @Output() viewChange = new EventEmitter<'main' | 'experience' | 'feats'>();
   readonly themeOptions: ThemeOption[] = [
     { value: 'dark', label: 'Dark' },

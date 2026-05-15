@@ -33,8 +33,8 @@ export class Feats {
       year: '2022'
     },
     {
-      title: 'Python AI/ML Programming',
-      description: 'Certification in Python AI/ML Programming/ from pantech solutions',
+      title: 'Python AI/ML Internship',
+      description: 'Internship in Python AI/ML Programming from pantech solutions',
       icon: '⚙️',
       year: '2024'
     },
