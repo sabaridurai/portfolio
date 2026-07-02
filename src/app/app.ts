@@ -10,6 +10,9 @@ import { Footer } from './footer/footer';
 import { Experience } from './experience/experience';
 import { Feats } from './feats/feats';
 
+import { CursorService } from './cursor';
+
+
 declare const lucide: any;
 @Component({
   selector: 'app-root',
@@ -20,15 +23,21 @@ declare const lucide: any;
 })
 export class App implements AfterViewInit {
   activeView: 'main' | 'experience' | 'feats' = 'main';
+ 
+  constructor(private cursorService: CursorService) {}
 
-  ngAfterViewInit() {
-    if (typeof window !== 'undefined' && typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
+  ngOnInit(): void {
+    // Service auto-initializes
+    console.log('🚀 App initialized with gun scope cursor');
+  }
+
+  ngAfterViewInit(): void {
+    // Additional initialization if needed
   }
 
   setView(view: 'main' | 'experience' | 'feats'): void {
     this.activeView = view;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   toggleExperience(): void {
@@ -39,5 +48,7 @@ export class App implements AfterViewInit {
     this.activeView = this.activeView === 'feats' ? 'main' : 'feats';
   }
 
-  
+  ngOnDestroy(): void {
+    this.cursorService.destroy();
+  }
 }

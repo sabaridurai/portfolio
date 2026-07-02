@@ -2,6 +2,368 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/* ============================================
+   GUN SCOPE CURSOR STYLES
+   ============================================ */
+
+/* Cursor Trail - Background glow */
+.cursor-trail {
+  position: fixed !important;
+  pointer-events: none !important;
+  z-index: 999998 !important;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.05);
+  transform: translate(-50%, -50%);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+  opacity: 1;
+  display: block !important;
+}
+
+/* Trail on hover - tactical red glow */
+.cursor-trail.scope-trail {
+  background: radial-gradient(
+    circle,
+    rgba(255, 0, 0, 0.15) 0%,
+    rgba(255, 0, 0, 0.05) 50%,
+    transparent 100%
+  );
+  border-color: rgba(255, 0, 0, 0.15);
+  width: 60px;
+  height: 60px;
+  animation: trailPulse 1.5s ease-in-out infinite;
+}
+
+/* Cursor Ring - Main scope */
+.cursor-ring {
+  position: fixed !important;
+  pointer-events: none !important;
+  z-index: 999999 !important;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(34, 211, 238, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, width, height, border-color;
+  background: transparent;
+  opacity: 1;
+  box-shadow: 
+    0 0 30px rgba(34, 211, 238, 0.05),
+    inset 0 0 30px rgba(34, 211, 238, 0.02);
+}
+
+/* Scope lines inside the ring */
+.cursor-ring .scope-line {
+  position: absolute;
+  background: #ff3030;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor-ring .top {
+  width: 2px;
+  height: 25px;
+  left: 50%;
+  top: -15px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, #ff3030, transparent);
+}
+
+.cursor-ring .bottom {
+  width: 2px;
+  height: 25px;
+  left: 50%;
+  bottom: -15px;
+  transform: translateX(-50%);
+  background: linear-gradient(to top, #ff3030, transparent);
+}
+
+.cursor-ring .left {
+  width: 25px;
+  height: 2px;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(to right, #ff3030, transparent);
+}
+
+.cursor-ring .right {
+  width: 25px;
+  height: 2px;
+  right: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(to left, #ff3030, transparent);
+}
+
+/* Diagonal lines */
+.cursor-ring .diagonal {
+  position: absolute;
+  background: rgba(255, 48, 48, 0.3);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor-ring .diag-tl {
+  width: 1px;
+  height: 20px;
+  top: -12px;
+  left: -12px;
+  transform: rotate(45deg);
+  transform-origin: bottom right;
+}
+
+.cursor-ring .diag-tr {
+  width: 1px;
+  height: 20px;
+  top: -12px;
+  right: -12px;
+  transform: rotate(-45deg);
+  transform-origin: bottom left;
+}
+
+.cursor-ring .diag-bl {
+  width: 1px;
+  height: 20px;
+  bottom: -12px;
+  left: -12px;
+  transform: rotate(-45deg);
+  transform-origin: top right;
+}
+
+.cursor-ring .diag-br {
+  width: 1px;
+  height: 20px;
+  bottom: -12px;
+  right: -12px;
+  transform: rotate(45deg);
+  transform-origin: top left;
+}
+
+/* Mil-dot markers */
+.cursor-ring .mil-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #ff3030;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 0 6px rgba(255, 48, 48, 0.5);
+}
+
+.cursor-ring .mil-top {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cursor-ring .mil-bottom {
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cursor-ring .mil-left {
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cursor-ring .mil-right {
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* HOVER STATE - Gun Scope Activated */
+.cursor-ring.scope-cursor {
+  width: 80px;
+  height: 80px;
+  border-color: #ff3030;
+  border-width: 2px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 48, 48, 0.05) 0%,
+    rgba(255, 48, 48, 0.02) 40%,
+    transparent 70%
+  );
+  box-shadow: 
+    0 0 40px rgba(255, 48, 48, 0.2),
+    0 0 80px rgba(255, 48, 48, 0.1),
+    inset 0 0 60px rgba(255, 48, 48, 0.05);
+  animation: scopePulse 1.5s ease-in-out infinite;
+}
+
+.cursor-ring.scope-cursor .scope-line {
+  opacity: 1;
+}
+
+.cursor-ring.scope-cursor .diagonal {
+  opacity: 1;
+}
+
+.cursor-ring.scope-cursor .mil-dot {
+  opacity: 1;
+}
+
+.cursor-ring.scope-cursor .top {
+  height: 35px;
+  top: -20px;
+  background: linear-gradient(to bottom, #ff3030, rgba(255, 48, 48, 0.3));
+}
+
+.cursor-ring.scope-cursor .top::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 2px;
+  background: #ff3030;
+}
+
+.cursor-ring.scope-cursor .bottom {
+  height: 35px;
+  bottom: -20px;
+  background: linear-gradient(to top, #ff3030, rgba(255, 48, 48, 0.3));
+}
+
+.cursor-ring.scope-cursor .bottom::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 2px;
+  background: #ff3030;
+}
+
+.cursor-ring.scope-cursor .left {
+  width: 35px;
+  left: -20px;
+  background: linear-gradient(to right, #ff3030, rgba(255, 48, 48, 0.3));
+}
+
+.cursor-ring.scope-cursor .left::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 6px;
+  background: #ff3030;
+}
+
+.cursor-ring.scope-cursor .right {
+  width: 35px;
+  right: -20px;
+  background: linear-gradient(to left, #ff3030, rgba(255, 48, 48, 0.3));
+}
+
+.cursor-ring.scope-cursor .right::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 6px;
+  background: #ff3030;
+}
+
+/* Cursor Dot - Center target */
+.cursor-dot {
+  position: fixed !important;
+  pointer-events: none !important;
+  z-index: 1000000 !important;
+  width: 6px;
+  height: 6px;
+  background: #22d3ee;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+  will-change: transform, width, height;
+  opacity: 1;
+}
+
+/* Dot on hover - Red target */
+.cursor-dot.scope-dot {
+  width: 4px;
+  height: 4px;
+  background: #ff0000;
+  box-shadow: 
+    0 0 20px rgba(255, 0, 0, 0.8),
+    0 0 40px rgba(255, 0, 0, 0.4),
+    0 0 60px rgba(255, 0, 0, 0.2);
+  animation: dotPulse 1s ease-in-out infinite;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes scopePulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 40px rgba(255, 48, 48, 0.2),
+      0 0 80px rgba(255, 48, 48, 0.1),
+      inset 0 0 60px rgba(255, 48, 48, 0.05);
+  }
+  50% {
+    box-shadow: 
+      0 0 60px rgba(255, 48, 48, 0.3),
+      0 0 100px rgba(255, 48, 48, 0.15),
+      inset 0 0 80px rgba(255, 48, 48, 0.08);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(255, 0, 0, 0.8),
+      0 0 40px rgba(255, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(255, 0, 0, 1),
+      0 0 60px rgba(255, 0, 0, 0.6),
+      0 0 80px rgba(255, 0, 0, 0.3);
+  }
+}
+
+@keyframes trailPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring,
+  .cursor-dot,
+  .cursor-trail {
+    display: none !important;
+  }
+  
+  body {
+    cursor: auto !important;
+  }
+}
 :root {
   color-scheme: dark;
   --bg: #030712;

@@ -1,0 +1,35 @@
+// https://github.com/sabaridurai/portfolio
+
+
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'Node18'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/sabaridurai/portfolio.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                // sh 'npm install'
+                bat 'npm install'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                // sh 'ng build --configuration production'
+                bat 'ng build --configuration production'
+            }
+        }
+
+    }
+}

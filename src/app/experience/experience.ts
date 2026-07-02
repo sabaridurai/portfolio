@@ -59,17 +59,20 @@ export class Experience {
         'Implemented animations'
       ]
     },
-    {
-  role: 'Career Break',
-  company: '',
-  location: '',
-  duration: '2025',
-  description: 'Focused on upskilling and personal growth.',
+{
+  role: 'Freelance Full Stack Developer',
+  company: 'Self-Employed',
+  location: 'Remote',
+  duration: '2025 - Present',
+  description: 'Developed and maintained web applications for clients and personal startup projects using modern full-stack technologies.',
   highlights: [
-    'Learned advanced system design concepts',
-    'Improved problem-solving (DSA)',
-    'Worked on personal full-stack projects',
-    'Enhanced communication and technical skills'
+    'Built responsive web applications using React, Angular, and Tailwind CSS',
+    'Developed RESTful APIs using Spring Boot, Node.js, and Express.js',
+    'Designed and optimized MySQL and MongoDB databases',
+    'Implemented JWT authentication and role-based access control',
+    'Worked on transportation, eCommerce, and fleet management applications',
+    'Applied system design principles to build scalable solutions',
+    'Managed complete project lifecycle from requirements gathering to deployment'
   ]
 }
 

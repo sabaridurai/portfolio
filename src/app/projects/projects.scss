@@ -1,1 +1,191 @@
-/* Project card styles are handled by Tailwind utilities. */
+// ============================================
+// PROJECTS SECTION - ENHANCED STYLES
+// ============================================
+
+.project-card {
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  
+  // 3D tilt effect on hover
+  &:hover {
+    transform: translateY(-8px) rotateX(2deg) rotateY(2deg);
+    
+    .tech-tag {
+      transform: translateY(-2px);
+    }
+  }
+  
+  // Card glow effect
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, 
+      rgba(34, 211, 238, 0.1),
+      rgba(56, 189, 248, 0.05),
+      rgba(139, 92, 246, 0.1)
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// Tech Tags with hover effects
+.tech-tag {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  
+  // Tech tag hover glow
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, 
+      rgba(34, 211, 238, 0.1),
+      rgba(139, 92, 246, 0.05)
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+  
+  // Tech tag shine effect
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.03) 50%,
+      transparent 60%
+    );
+    transform: translateX(-100%) rotate(45deg);
+    transition: transform 0.6s ease;
+  }
+  
+  &:hover::after {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+// GitHub button enhanced
+.github-btn {
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, 
+      rgba(34, 211, 238, 0.2),
+      rgba(139, 92, 246, 0.1)
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// Shimmer animation for border line
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+// Card pop animation
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: pop 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+// Project card grid responsive
+@media (max-width: 1024px) {
+  .project-card:hover {
+    transform: translateY(-4px) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .project-card {
+    .github-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+// Optional: Add floating particles background
+.projects-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(34, 211, 238, 0.3);
+  border-radius: 50%;
+  animation: floatParticle 15s infinite linear;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
+}

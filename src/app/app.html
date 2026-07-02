@@ -1,4 +1,7 @@
+<!-- Global Cursor -->
 <div class="portfolio-root">
+
+  
   <app-navbar (viewChange)="setView($event)"></app-navbar>
 
   <main *ngIf="activeView === 'main'" class="main-content">
@@ -22,8 +25,6 @@
 
 <!-- LEFT SIDE PANEL BUTTONS -->
 <aside class="side-panel side-panel--left" aria-label="Navigation panels">
- 
-
   <button
     type="button"
     (click)="setView('experience')"
@@ -34,7 +35,7 @@
     <span class="panel-btn__indicator"></span>
   </button>
 
-   <button
+  <button
     type="button"
     (click)="setView('feats')"
     [class.active]="activeView === 'feats'"
@@ -47,19 +48,17 @@
 
 <!-- RIGHT SIDE SOCIAL ICONS -->
 <aside class="side-panel side-panel--right" aria-label="Social links">
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=sabarivesal@gmail.com"
-   target="_blank"
-   class="social-btn"
-   aria-label="Send email">
-
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-       stroke-width="1.8" stroke="currentColor">
-    <path stroke-linecap="round" stroke-linejoin="round"
-      d="M21.75 7.5v9a2.25 2.25 0 0 1-2.25 2.25h-15A2.25 2.25 0 0 1 2.25 16.5v-9m19.5 0-9.75 6.75L2.25 7.5m19.5 0A2.25 2.25 0 0 0 19.5 5.25h-15A2.25 2.25 0 0 0 2.25 7.5"/>
-  </svg>
-
-  <span class="social-btn__tooltip">Email</span>
-</a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sabarivesal@gmail.com"
+     target="_blank"
+     class="social-btn"
+     aria-label="Send email">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+         stroke-width="1.8" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M21.75 7.5v9a2.25 2.25 0 0 1-2.25 2.25h-15A2.25 2.25 0 0 1 2.25 16.5v-9m19.5 0-9.75 6.75L2.25 7.5m19.5 0A2.25 2.25 0 0 0 19.5 5.25h-15A2.25 2.25 0 0 0 2.25 7.5"/>
+    </svg>
+    <span class="social-btn__tooltip">Email</span>
+  </a>
 
   <a href="https://www.linkedin.com/in/sabarinathan-chinnadurai"
      target="_blank" rel="noopener"
