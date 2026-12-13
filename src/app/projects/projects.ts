@@ -22,8 +22,8 @@ export class Projects implements OnInit, OnDestroy {
     {
       title: 'Inspection Workflow Automation System',
       description: 'A fully dynamic inspection management system that digitizes end-to-end inspection workflows. Features include automated email notifications, report generation and delivery, and a role-based dashboard, significantly reducing manual paperwork and improving operational efficiency. Reduced manual processing time by 60% - Handled 1000+ inspection records - Reduced report generation time from several working days to 5 mins',
-      stack: ['Angular', 'Express.js', 'Spring Boot', 'MariaDB', 'REST APIs', 'RBAC', 'PWA', 'Docker', 'Mail automation', 'Chart.js', 'jspdf'],
-      github: 'https://github.com/sabaridurai/inspectionWorkFlow',
+      stack: ['Angular', 'Spring Boot', 'Postgres', 'REST APIs', 'RBAC', 'PWA', 'Mail automation',  'jspdf'],
+      github: 'https://github.com/sabaridurai/AI-inspection-flow',
     },
     {
       title: 'Employee Onboarding & Leave Management System',

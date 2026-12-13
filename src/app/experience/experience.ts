@@ -60,19 +60,19 @@ export class Experience {
       ]
     },
 {
-  role: 'Freelance Full Stack Developer',
-  company: 'Self-Employed',
-  location: 'Remote',
+  role: 'Full Stack Developer',
+  company: 'Code Metric',
+  location: 'Trichy',
   duration: '2025 - Present',
-  description: 'Developed and maintained web applications for clients and personal startup projects using modern full-stack technologies.',
+  description: 'Developed and maintained a Banking Loan Origination System (LOS) to streamline the loan application process, customer onboarding, document verification, and loan approval workflows.',
   highlights: [
-    'Built responsive web applications using React, Angular, and Tailwind CSS',
-    'Developed RESTful APIs using Spring Boot, Node.js, and Express.js',
-    'Designed and optimized MySQL and MongoDB databases',
-    'Implemented JWT authentication and role-based access control',
-    'Worked on transportation, eCommerce, and fleet management applications',
-    'Applied system design principles to build scalable solutions',
-    'Managed complete project lifecycle from requirements gathering to deployment'
+    'Developed frontend modules using Angular for customer loan applications and loan processing workflows',
+    'Built RESTful APIs using Java and Spring Boot to manage loan application business logic',
+    'Implemented loan application lifecycle management, including application submission, validation, verification, and approval status tracking',
+    'Integrated backend APIs with Angular frontend to enable seamless data exchange',
+    'Designed and managed relational database operations using MySQL and Spring Data JPA / Hibernate',
+    'Implemented validation, exception handling, and business rules for loan processing',
+    'Participated in requirements analysis, development, testing, debugging, and application maintenance'
   ]
 }
 

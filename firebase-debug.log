@@ -1,0 +1,41 @@
+[debug] [2026-11-25T11:50:23.455Z] ----------------------------------------------------------------------
+[debug] [2026-11-25T11:50:23.590Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\sabari\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting
+[debug] [2026-11-25T11:50:23.604Z] CLI Version:   15.19.0
+[debug] [2026-11-25T11:50:23.612Z] Platform:      win32
+[debug] [2026-11-25T11:50:23.613Z] Node Version:  v26.13.0
+[debug] [2026-11-25T11:50:23.619Z] Time:          Wed Nov 25 2026 17:20:23 GMT+0530 (India Standard Time)
+[debug] [2026-11-25T11:50:23.620Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-25T11:50:23.694Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-11-25T13:59:54.155Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-25T13:59:54.156Z] > authorizing via signed-in user (sabarivesal@gmail.com)
+[debug] [2026-11-25T13:59:54.156Z] [iam] checking project sabarinathan-chinnadurai for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-25T13:59:54.161Z] Checked if tokens are valid: false, expires at: 1795503622581
+[debug] [2026-11-25T13:59:54.161Z] Checked if tokens are valid: false, expires at: 1795503622581
+[debug] [2026-11-25T13:59:54.162Z] > refreshing access token with scopes: []
+[debug] [2026-11-25T13:59:54.170Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-11-25T13:59:54.170Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-11-25T13:59:54.216Z] *** [apiv2] error from fetch(https://firebase-public.firebaseio.com/cli.json, {"headers":{},"method":"GET"}): FetchError: request to https://firebase-public.firebaseio.com/cli.json failed, reason: getaddrinfo ENOTFOUND firebase-public.firebaseio.com
+[warn] !  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection. 
+[debug] [2026-11-25T13:59:54.218Z] Failed to fetch MOTD FirebaseError: Failed to make request to https://firebase-public.firebaseio.com/cli.json
+[debug] [2026-11-25T14:00:05.454Z] *** [apiv2] error from fetch(https://www.googleapis.com/oauth2/v3/token, {"headers":{},"method":"POST","body":{"_overheadLength":545,"_valueLength":236,"_valuesToMeasure":[],"writable":false,"readable":true,"dataSize":0,"maxDataSize":2097152,"pauseStreams":true,"_released":true,"_streams":[],"_currentStream":null,"_insideLoop":false,"_pendingNext":false,"_boundary":"--------------------------fd88e22500086fa0a120fc62","_events":{},"_eventsCount":1}}): FetchError: request to https://www.googleapis.com/oauth2/v3/token failed, reason: Client network socket disconnected before secure TLS connection was established
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-11-25T14:00:05.462Z] [iam] error while checking permissions, command may fail: Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-11-25T14:00:05.466Z] Checked if tokens are valid: false, expires at: 1795503622581
+[debug] [2026-11-25T14:00:05.466Z] Checked if tokens are valid: false, expires at: 1795503622581
+[debug] [2026-11-25T14:00:05.466Z] > refreshing access token with scopes: []
+[debug] [2026-11-25T14:00:05.468Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-11-25T14:00:05.468Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-11-25T14:00:15.543Z] *** [apiv2] error from fetch(https://www.googleapis.com/oauth2/v3/token, {"headers":{},"method":"POST","body":{"_overheadLength":545,"_valueLength":236,"_valuesToMeasure":[],"writable":false,"readable":true,"dataSize":0,"maxDataSize":2097152,"pauseStreams":true,"_released":true,"_streams":[],"_currentStream":null,"_insideLoop":false,"_pendingNext":false,"_boundary":"--------------------------b18a106100c28e884cf03ef9","_events":{},"_eventsCount":1}}): FetchError: request to https://www.googleapis.com/oauth2/v3/token failed, reason: socket hang up
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-11-25T14:00:15.544Z] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[error] 
+[error] Error: Assertion failed: resolving hosting target of a site with no site name or target name. This should have caused an error earlier

@@ -1,5 +1,7 @@
 {
   "projects": {
     "default": "sabarinathan-chinnadurai"
-  }
+  },
+  "targets": {},
+  "etags": {}
 }
